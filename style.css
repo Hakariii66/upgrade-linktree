@@ -1,0 +1,443 @@
+/* Reset dan variabel */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Hind Siliguri', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-color: #4a6fa5;
+    --secondary-color: #166088;
+    --accent-color: #5ac8fa;
+    --dark-color: #1a1a2e;
+    --light-color: #f8f9fa;
+    --success-color: #4CAF50;
+    --warning-color: #FFC107;
+    --danger-color: #F44336;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --border-radius: 12px;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: var(--light-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Background animasi */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(90, 200, 250, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 80% 70%, rgba(74, 111, 165, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 40% 80%, rgba(22, 96, 136, 0.1) 0%, transparent 20%);
+    z-index: -1;
+    transition: background 0.5s ease;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Container bio */
+.bio-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.bio-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.photo-profile {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(90, 200, 250, 0.3);
+    transition: var(--transition);
+    position: relative;
+}
+
+.photo-profile::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    border: 2px solid rgba(90, 200, 250, 0.5);
+    animation: pulse 2s infinite;
+}
+
+.photo-profile:hover {
+    transform: scale(1.05);
+    border-color: #ffffff;
+}
+
+.photo-profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-caption h1 {
+    font-family: 'Crimson Text', serif;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+    background: linear-gradient(to right, #5ac8fa, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: background 0.5s ease;
+}
+
+.text-caption h2 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 80%;
+    margin: 0 auto;
+    line-height: 1.5;
+    transition: color 0.5s ease;
+}
+
+/* Container links */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.links-container > div {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 18px 25px;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.links-container > div:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: rgba(90, 200, 250, 0.3);
+}
+
+.links-container > div::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.7s ease;
+}
+
+.links-container > div:hover::before {
+    left: 100%;
+}
+
+.icon {
+    font-size: 1.8rem;
+    margin-right: 20px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+}
+
+.links-container > div:hover .icon {
+    transform: scale(1.1);
+}
+
+.Instagram .icon {
+    color: #E1306C;
+    background: rgba(225, 48, 108, 0.1);
+}
+
+.Github .icon {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.Twitter .icon {
+    color: #1DA1F2;
+    background: rgba(29, 161, 242, 0.1);
+}
+
+.Website .icon {
+    color: #5ac8fa;
+    background: rgba(90, 200, 250, 0.1);
+}
+
+.text-links {
+    flex: 1;
+}
+
+.text-links button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.text-links button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    padding-left: 25px;
+}
+
+.text-links a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Footer */
+.footer-container {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    width: 100%;
+    max-width: 600px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    transition: color 0.5s ease, border-color 0.5s ease;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .main-container {
+        gap: 30px;
+    }
+    
+    .bio-container {
+        padding: 25px 20px;
+    }
+    
+    .photo-profile {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .text-caption h1 {
+        font-size: 1.9rem;
+    }
+    
+    .text-caption h2 {
+        font-size: 1.1rem;
+    }
+    
+    .links-container > div {
+        padding: 15px 20px;
+    }
+    
+    .icon {
+        font-size: 1.5rem;
+        width: 45px;
+        height: 45px;
+    }
+    
+    .text-links button {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .bio-container {
+        padding: 20px 15px;
+    }
+    
+    .photo-profile {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .text-caption h1 {
+        font-size: 1.7rem;
+    }
+    
+    .links-container > div {
+        padding: 12px 15px;
+    }
+    
+    .icon {
+        margin-right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* =============== TEMA TERANG =============== */
+body.light-theme {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%) !important;
+    color: #212529 !important;
+}
+
+body.light-theme::before {
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(74, 111, 165, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 80% 70%, rgba(22, 96, 136, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 40% 80%, rgba(90, 200, 250, 0.1) 0%, transparent 20%) !important;
+}
+
+body.light-theme .bio-container {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    color: #212529 !important;
+}
+
+body.light-theme .text-caption h1 {
+    background: linear-gradient(to right, #4a6fa5, #166088) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+body.light-theme .text-caption h2 {
+    color: rgba(0, 0, 0, 0.7) !important;
+}
+
+body.light-theme .links-container > div {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .links-container > div:hover {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(74, 111, 165, 0.3) !important;
+}
+
+body.light-theme .text-links button {
+    background: rgba(0, 0, 0, 0.05) !important;
+    color: #212529 !important;
+}
+
+body.light-theme .text-links button:hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .footer-container {
+    color: rgba(0, 0, 0, 0.6) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Update warna ikon untuk tema terang */
+body.light-theme .Instagram .icon {
+    background: rgba(225, 48, 108, 0.15) !important;
+}
+
+body.light-theme .Github .icon {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .Twitter .icon {
+    background: rgba(29, 161, 242, 0.15) !important;
+}
+
+body.light-theme .Website .icon {
+    background: rgba(90, 200, 250, 0.15) !important;
+}
+
+/* Transisi untuk semua elemen */
+body, .bio-container, .links-container > div, .text-links button,
+.text-caption h1, .text-caption h2, .footer-container,
+.Instagram .icon, .Github .icon, .Twitter .icon, .Website .icon {
+    transition: background-color 0.5s ease, color 0.5s ease, 
+                border-color 0.5s ease, background 0.5s ease !important;
+}
+
